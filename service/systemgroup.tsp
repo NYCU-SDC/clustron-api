@@ -86,9 +86,9 @@ namespace Clustron.SystemGroup {
   }
 
   model AddSystemGroupMemberRequest {
-    @example("123e4567-e89b-12d3-a456-426614174001")
-    @doc("Clustron user ID. The user must have an LDAP account.")
-    userId: uuid;
+    @example("alice@example.com")
+    @doc("The registered email of a Clustron user with an LDAP account.")
+    email: email;
   }
 
   @doc("A Clustron user that Clustron added to the system group.")
@@ -217,7 +217,7 @@ namespace Clustron.SystemGroup {
         @statusCode statusCode: 500;
       };
 
-  @doc("Add a user to the system group by adding their LDAP uid to the group's memberUid. Takes effect on the user's next login.")
+  @doc("Add a user to the system group by email. LDAP membership takes effect on the user's next login.")
   @route("/systemGroups/{id}/members")
   @post
   op addSystemGroupMember(
@@ -231,12 +231,12 @@ namespace Clustron.SystemGroup {
         @statusCode statusCode: 204;
       }
     | {
-        @doc("Invalid UUID or body, or the user has no LDAP account.")
+        @doc("Invalid group UUID or request body, or the user has no LDAP account.")
         @statusCode
         statusCode: 400;
       }
     | {
-        @doc("System group not found.")
+        @doc("System group or user email not found.")
         @statusCode
         statusCode: 404;
       }
